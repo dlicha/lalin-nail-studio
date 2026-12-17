@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API | ลลิน เนล สตูดิโอ</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{font-family:"IBM Plex Sans Thai",system-ui,sans-serif;background:#fbf6f2;color:#2b1d1f;margin:0;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px}
+h1{margin:0 0 6px}a{color:#b5485d}
+p.m{color:#7a6467;margin-top:0}
+.ep{background:#fffdfb;border:1px solid #ecdcd6;border-radius:14px;padding:18px 20px;margin:14px 0}
+.ep h2{font-size:17px;margin:0 0 6px;font-family:ui-monospace,monospace}
+.mth{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;margin-right:8px;color:#fff;background:#5e7a6a}
+.mth.post{background:#b5485d}.mth.del{background:#8f3346}
+code,pre{font-family:ui-monospace,monospace;font-size:13px}
+pre{background:#2b1d1f;color:#f6ece9;padding:12px 14px;border-radius:10px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:14px}td{border-top:1px solid #ecdcd6;padding:6px 8px;vertical-align:top}
+</style>
+</head>
+<body><div class="wrap">
+<p><a href="/">กลับหน้าร้าน</a></p>
+<h1>Booking API</h1>
+<p class="m">REST API ของระบบจองคิวร้านทำเล็บ ใช้เชื่อมกับ AI Agent ได้ทันที ตอบกลับเป็น JSON ทุก endpoint รองรับ CORS · สเปก OpenAPI 3: <a href="/openapi.json">/openapi.json</a></p>
+
+<table>
+<tr><td><code>service</code></td><td>gel = ทาสีเจล, extension = ต่อเล็บ, art = เพ้นท์เล็บ, spa = ทำเล็บ + สปามือ, remove = ถอดเจล</td></tr>
+<tr><td><code>technician</code></td><td>any = ใครก็ได้, mint = ช่างมิ้นท์, fai = ช่างฝ้าย, prae = ช่างแพร</td></tr>
+<tr><td><code>date</code></td><td>YYYY-MM-DD หรือ today / tomorrow (เวลาไทย จองล่วงหน้าได้ 14 วัน)</td></tr>
+</table>
+
+<div class="ep"><h2><span class="mth">GET</span>/api/services</h2>ข้อมูลร้าน บริการ ราคา ระยะเวลา และช่าง</div>
+
+<div class="ep"><h2><span class="mth">GET</span>/api/availability</h2>เช็กเวลาเริ่มที่ยังว่าง
+<pre>/api/availability?date=tomorrow&amp;service=gel&amp;technician=any</pre></div>
+
+<div class="ep"><h2><span class="mth post">POST</span>/api/bookings</h2>จองคิว ถ้าเวลาไม่ว่างจะได้ 409 พร้อมเวลาที่ว่างแทน
+<pre>{
+  "name": "พราว", "phone": "0812345678",
+  "service": "gel", "technician": "any",
+  "date": "2026-12-18", "time": "14:00",
+  "note": "สีนู้ด", "source": "chatbot"
+}</pre></div>
+
+<div class="ep"><h2><span class="mth">GET</span>/api/bookings?phone=0812345678</h2>ดูการจองของเบอร์นี้ (หรือใช้ <code>?code=LN-XXXXX</code>)</div>
+
+<div class="ep"><h2><span class="mth del">DELETE</span>/api/bookings?code=LN-XXXXX&amp;phone=0812345678</h2>ยกเลิกการจอง ต้องใช้รหัสคู่กับเบอร์ที่จอง (เรียกแบบ POST พร้อม <code>"action":"cancel"</code> ก็ได้)</div>
+</div></body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แชตกับผู้ช่วย AI | ลลิน เนล สตูดิโอ</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=Noto+Serif+Thai:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"IBM Plex Sans Thai",system-ui,sans-serif;background:#fbf6f2;color:#2b1d1f;line-height:1.6;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:56px 20px}
+a{color:#b5485d}
+h1{font-family:"Noto Serif Thai",serif;font-size:32px;margin:12px 0}
+p{color:#7a6467}
+.card{background:#fffdfb;border:1px solid #ecdcd6;border-radius:16px;padding:20px 22px;margin-top:22px}
+.card b{display:block;margin-bottom:6px}
+ul{margin:0;padding-left:18px;color:#2b1d1f}
+li{margin:4px 0}
+.hint{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:600;color:#b5485d}
+.hint svg{flex:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="/">กลับหน้าร้าน</a>
+  <h1>คุยกับน้องลลิน ผู้ช่วย AI ของร้าน</h1>
+  <p>ผู้ช่วยตัวนี้สร้างบน Botnoi AI Agent และเชื่อมกับระบบจองคิวของร้านผ่าน API จริง ถามบริการ เช็กคิวว่าง จอง หรือยกเลิกคิวได้ในแชต คิวที่จองจะขึ้นในหน้าเว็บทันที</p>
+  <div class="card">
+    <b>ลองพิมพ์ว่า</b>
+    <ul>
+      <li>มีบริการอะไรบ้าง ราคาเท่าไหร่</li>
+      <li>เล็บสั้นและเปราะ ควรทำอะไรดี</li>
+      <li>พรุ่งนี้บ่ายมีคิวทาสีเจลว่างกี่โมง</li>
+      <li>จองเพ้นท์เล็บพรุ่งนี้ 15:00 ชื่อ... เบอร์...</li>
+      <li>ขอดูคิวของเบอร์ 08xxxxxxxx</li>
+    </ul>
+  </div>
+  <div class="hint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>กดปุ่มแชตที่มุมขวาล่างเพื่อเริ่มคุย</div>
+</div>
+
+<div id="bn-root"></div>
+<script>window.addEventListener('load', function () { if (window.BN) BN.init({ version: '1.0' }); });</script>
+<script>
+(function (d, s, id) {
+  var js, bjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src = 'https://console.botnoi.ai/customerchat/index.js';
+  bjs.parentNode.insertBefore(js, bjs);
+}(document, 'script', 'bn-jssdk'));
+</script>
+<div class="bn-customerchat" bot_id="6b23a0cc357774277d39d8a0"></div>
+</body>
+</html>

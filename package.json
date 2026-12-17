@@ -1,0 +1,10 @@
+{
+  "name": "lalin-nail-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lalin Nail Studio - nail salon queue booking with REST API for an AI agent",
+  "dependencies": {
+    "@vercel/blob": "^1.1.1"
+  }
+}

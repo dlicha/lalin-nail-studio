@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/openapi.json", "destination": "/api/openapi" }
+  ]
+}
